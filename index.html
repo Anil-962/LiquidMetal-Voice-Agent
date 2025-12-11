@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LiquidMetal Voice Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'liquid-bg': 'var(--liquid-bg)',
+              'liquid-surface': 'var(--liquid-surface)',
+              'liquid-accent': 'var(--liquid-accent)',
+              'liquid-text': 'var(--liquid-text)',
+              'liquid-secondary': 'var(--liquid-secondary)',
+              'liquid-border': 'var(--liquid-border)',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['Fira Code', 'monospace'],
+            },
+            animation: {
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      :root {
+        /* Light Mode Palette */
+        --liquid-bg: #f3f4f6;       /* gray-100 */
+        --liquid-surface: #ffffff;  /* white */
+        --liquid-accent: #0284c7;   /* sky-600 */
+        --liquid-text: #111827;     /* gray-900 */
+        --liquid-secondary: #6b7280;/* gray-500 */
+        --liquid-border: #e5e7eb;   /* gray-200 */
+      }
+
+      .dark {
+        /* Dark Mode Palette */
+        --liquid-bg: #0a0a12;
+        --liquid-surface: #161622;
+        --liquid-accent: #00d4ff;
+        --liquid-text: #e0e0e0;
+        --liquid-secondary: #9ca3af;
+        --liquid-border: #1f2937;   /* gray-800 */
+      }
+
+      body {
+        background-color: var(--liquid-bg);
+        color: var(--liquid-text);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--liquid-bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--liquid-border);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--liquid-secondary);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.1/",
+    "react": "https://esm.sh/react@^19.2.1",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.1/",
+    "uuid": "https://esm.sh/uuid@^13.0.0",
+    "express": "https://esm.sh/express@^5.2.1",
+    "axios": "https://esm.sh/axios@^1.13.2",
+    "dotenv": "https://esm.sh/dotenv@^17.2.3",
+    "cors": "https://esm.sh/cors@^2.8.5",
+    "http": "https://esm.sh/http@^0.0.1-security",
+    "ws": "https://esm.sh/ws@^8.18.3",
+    "pg": "https://esm.sh/pg@^8.16.3",
+    "form-data": "https://esm.sh/form-data@^4.0.5",
+    "stream": "https://esm.sh/stream@^0.0.3",
+    "path": "https://esm.sh/path@^0.12.7",
+    "fs": "https://esm.sh/fs@^0.0.1-security",
+    "crypto": "https://esm.sh/crypto@^1.0.1",
+    "@testing-library/react": "https://esm.sh/@testing-library/react@^16.3.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+
+openapi: 3.0.0
+info:
+  title: LiquidMetal Raindrop API
+  description: Planet-scale Voice AI Platform API
+  version: 4.0.0
+servers:
+  - url: https://api.raindrop.io/v4
+    description: Global Load Balancer
+  - url: https://eu.api.raindrop.io/v4
+    description: Europe Region
+
+paths:
+  /session/connect:
+    get:
+      summary: WebSocket Handshake
+      description: Initiates a real-time voice session.
+      responses:
+        '101':
+          description: Switching Protocols
+
+  /inference/text:
+    post:
+      summary: Text-only Inference
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                sessionId:
+                  type: string
+      responses:
+        '200':
+          description: Agent Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  text:
+                    type: string
+                  intent:
+                    type: string
+
+  /memory/{userId}:
+    get:
+      summary: Retrieve User Memories
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of memories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    content:
+                      type: string
+                    type:
+                      type: string
+                      enum: [fact, summary]
+
+  /billing/invoice/{userId}:
+    get:
+      summary: Get Latest Invoice
+      responses:
+        '200':
+          description: Invoice PDF URL
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url:
+                    type: string

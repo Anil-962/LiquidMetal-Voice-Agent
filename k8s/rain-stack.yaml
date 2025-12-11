@@ -1,0 +1,86 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raindrop-gateway
+  namespace: raindrop
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+    spec:
+      containers:
+      - name: gateway
+        image: raindrop/server:latest
+        env:
+        - name: SERVICE_ROLE
+          value: "GATEWAY"
+        ports:
+        - containerPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raindrop-orchestrator
+  namespace: raindrop
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: orchestrator
+  template:
+    metadata:
+      labels:
+        app: orchestrator
+    spec:
+      containers:
+      - name: orchestrator
+        image: raindrop/server:latest
+        env:
+        - name: SERVICE_ROLE
+          value: "ORCHESTRATOR"
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "1Gi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raindrop-memory
+  namespace: raindrop
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: memory
+  template:
+    metadata:
+      labels:
+        app: memory
+    spec:
+      containers:
+      - name: memory
+        image: raindrop/server:latest
+        env:
+        - name: SERVICE_ROLE
+          value: "MEMORY"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: raindrop-service
+  namespace: raindrop
+spec:
+  selector:
+    app: gateway
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  type: LoadBalancer

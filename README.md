@@ -1,11 +1,67 @@
-<div align="center">
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+# 💧 LiquidMetal Raindrop Platform v4.0
 
-  <h1>Built with AI Studio</h2>
+**The Planet-Scale Voice AI Cloud**
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Raindrop is an enterprise-grade, multi-region Voice AI platform designed for sub-500ms latency, autonomous reasoning, and global scale.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 🚀 Key Features
 
-</div>
+1.  **Distributed Cloud**: Active-Active deployment across Vultr US/EU regions.
+2.  **Agent Swarm**: 8 specialized agents (Meta, Planning, Safety, etc.) working in parallel.
+3.  **SmartMemory Core**: Semantic + Episodic memory with Vultr vector storage.
+4.  **Offline-First**: WASM-based inference for edge devices (Mobile/IoT).
+5.  **Billing OS**: Integrated Stripe metering for usage-based pricing.
+
+## 🏗️ Architecture
+
+```ascii
+[Mobile/Web Client] <--(WS/WASM)--> [Global Load Balancer]
+                                          |
+        +------------------+--------------+--------------+
+        |                  |                             |
+  [US Region]         [EU Region]                  [APAC Region]
+        |                  |                             |
+   [Gateway]          [Gateway]                     [Gateway]
+        |                  |                             |
+ [Orchestrator]     [Orchestrator]                [Orchestrator]
+        |
+    +---+---+---+---+
+    |   |   |   |   |
+  [Inf][Mem][Doc][Bil]  <-- Microservices
+```
+
+## 🛠️ Microservices
+
+| Service | Role | Tech Stack |
+| :--- | :--- | :--- |
+| **Gateway** | WebSocket Mgmt | Node.js, WS, Redis |
+| **Orchestrator** | Agent Routing | Node.js, LangChain logic |
+| **Inference** | LLM/TTS/STT | Vultr GPU, ElevenLabs |
+| **Memory** | Vector Storage | Postgres pgvector |
+| **Billing** | Usage Metering | Stripe, TimescaleDB |
+
+## 📦 Deployment
+
+### Prerequisites
+*   Terraform 1.5+
+*   Docker & Kubernetes (kubectl)
+*   Vultr Account
+
+### Quick Start
+```bash
+# 1. Provision Infrastructure
+cd terraform
+terraform init
+terraform apply
+
+# 2. Deploy Stack
+kubectl apply -f k8s/rain-stack.yaml
+
+# 3. Start Local Dev
+npm install
+npm run dev
+```
+
+## 📊 Monitoring
+Access Grafana dashboards at `https://monitor.raindrop.io` (Default: admin/admin).

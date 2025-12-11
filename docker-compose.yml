@@ -1,0 +1,100 @@
+
+version: '3.8'
+
+services:
+  # --- CORE INFRASTRUCTURE ---
+  postgres:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-user}
+      POSTGRES_PASSWORD: ${DB_PASS:-password}
+      POSTGRES_DB: raindrop_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - raindrop-net
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - raindrop-net
+
+  # --- MICROSERVICES ---
+  
+  # A. Realtime Gateway (WebSockets)
+  gateway:
+    build: 
+      context: ./server
+      dockerfile: Dockerfile
+    command: npm run start:gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - SERVICE_ROLE=GATEWAY
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - raindrop-net
+
+  # B. MCP Orchestrator (The Brain)
+  orchestrator:
+    build: 
+      context: ./server
+      dockerfile: Dockerfile
+    command: npm run start:orchestrator
+    environment:
+      - PORT=3001
+      - SERVICE_ROLE=ORCHESTRATOR
+    networks:
+      - raindrop-net
+
+  # C. Memory Engine (Embeddings/RAG)
+  memory-engine:
+    build: 
+      context: ./server
+      dockerfile: Dockerfile
+    command: npm run start:memory
+    environment:
+      - PORT=3002
+      - SERVICE_ROLE=MEMORY
+    networks:
+      - raindrop-net
+
+  # D. Billing Service
+  billing-service:
+    build: 
+      context: ./server
+      dockerfile: Dockerfile
+    command: npm run start:billing
+    environment:
+      - PORT=3003
+      - SERVICE_ROLE=BILLING
+    networks:
+      - raindrop-net
+
+  # --- FRONTEND ---
+  webapp:
+    build: 
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - gateway
+    networks:
+      - raindrop-net
+
+networks:
+  raindrop-net:
+    driver: bridge
+
+volumes:
+  pgdata:

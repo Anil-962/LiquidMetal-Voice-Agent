@@ -1,0 +1,9 @@
+{
+  "name": "LiquidMetal Voice Agent",
+  "description": "A futuristic voice agent and multimodal intelligence interface built with Gemini 2.5 Live API, Search Grounding, and Image Generation models.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
